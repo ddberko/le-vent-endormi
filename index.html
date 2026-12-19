@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Vent Endormi</title>
+<meta name="claude:search" content="Le Vent Endormi : un conte d'exploration 3D en monde ouvert, original et poétique, jouable sur iPhone. On court, on plane avec un planeur en forme de graine d'érable et on réveille le vent d'une île peinte à la gouache. Jeu d'aventure contemplatif, tactile, en français.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vent Endormi">
+<meta name="theme-color" content="#1b2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1b2a4a; overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+  body { position: fixed; inset: 0; }
+  #app { position: absolute; left: 0; top: 0; transform-origin: top left; overflow: hidden; background: #dceef7; touch-action: none; }
+  #gl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  #controls, #ui { position: absolute; inset: 0; pointer-events: none; }
+  #controls > *, #ui > * { pointer-events: auto; }
+  #stick { pointer-events: none; }
+  #boot { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u, 4px) * 3);
+    background: #f6eedc; color: #4a3b2a; font-family: Georgia, 'Times New Roman', serif; transition: opacity 0.9s ease; z-index: 50; }
+  #boot.done { opacity: 0; pointer-events: none; }
+  #boot-title { font-style: italic; font-size: calc(var(--u, 4px) * 9); letter-spacing: 0.02em; }
+  #boot-bar { width: calc(var(--u, 4px) * 46); height: calc(var(--u, 4px) * 0.7); background: rgba(74, 59, 42, 0.16); border-radius: 99px; overflow: hidden; }
+  #boot-bar > i { display: block; height: 100%; width: 0%; background: #d99a2b; border-radius: 99px; transition: width 0.25s ease; }
+  #boot-label { font-size: calc(var(--u, 4px) * 3.4); opacity: 0.7; min-height: 1.3em; }
+</style>
+<link rel="stylesheet" href="src/ui/ui.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+  <div id="controls"></div>
+  <div id="ui"></div>
+  <div id="boot"><div id="boot-title">Le Vent Endormi</div><div id="boot-bar"><i></i></div><div id="boot-label">…</div></div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
