@@ -14,6 +14,10 @@ ombrelles, lanternes voleuses, étoffes nouées dans le ciel —, de petits espr
 d'un Souffle, on les apaise d'un chant. Par la bambouseraie et les torii jusqu'au sanctuaire du vent, puis les
 rizières de Minori, les sources chaudes de Yuge, le torii de la mer, et le sanctuaire oublié du cap nord.
 
+La **version 3.0** ajoute l'arc à flèches sifflantes de Daigo (des cibles, des lanternes et des cordes, jamais des êtres
+vivants), la récolte et la marmite de Tsubame, une réserve d'endurance qui ne limite jamais le vol, le voyage d'un petit
+sanctuaire à l'autre, et cinq énigmes de vent.
+
 Univers, personnages, histoire, images et musique sont originaux ; tout est fabriqué par le code
 (géométrie, textures peintes, sons synthétisés).
 

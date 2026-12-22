@@ -187,6 +187,9 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
 #btn-jump { width: calc(var(--u) * 21); height: calc(var(--u) * 21); right: calc(var(--safe-r) + var(--u) * 5); bottom: calc(var(--safe-b) + var(--u) * 5); }
 #btn-jump .cb-ico { inset: 17%; }
 #btn-burst { width: calc(var(--u) * 14); height: calc(var(--u) * 14); right: calc(var(--safe-r) + var(--u) * 8.5); bottom: calc(var(--safe-b) + var(--u) * 30.5); }
+/* l'arc (livre trois) : à gauche du Souffle, au-dessus du bouton Action */
+#btn-aim { width: calc(var(--u) * 14); height: calc(var(--u) * 14); right: calc(var(--safe-r) + var(--u) * 26); bottom: calc(var(--safe-b) + var(--u) * 27); }
+#btn-aim.off { opacity: 0; transform: scale(.8); pointer-events: none; }
 #btn-menu {
   width: max(44px, calc(var(--u) * 11.5)); height: max(44px, calc(var(--u) * 11.5));
   right: calc(var(--safe-r) + var(--u) * 3.5); top: calc(var(--safe-t) + var(--u) * 3);
@@ -263,7 +266,7 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
   #controls button:not(#btn-menu):hover { opacity: .85; }
   #btn-jump { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
   #btn-action { opacity: .8 !important; }
-  #btn-action.off { opacity: 0 !important; }
+  #btn-action.off, #btn-burst.off, #btn-aim.off { opacity: 0 !important; }
   #stick:not(.on) { opacity: 0 !important; }
 }
 

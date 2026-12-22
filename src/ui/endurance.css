@@ -1,0 +1,5 @@
+/* Endurance (agent Corps) : la cordelette tressée, à droite de Soyo. Dessinée dans un canvas par endurance.js. */
+#endurance { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none !important; opacity: 0; will-change: transform, opacity;
+  transition: opacity .55s ease .25s; }
+#endurance.on { opacity: 1; transition: opacity .16s ease; }
+#app.ui-modal #endurance, #app.ui-letterbox #endurance, #app.ui-nohud #endurance, #app.ui-title #endurance { opacity: 0; }
