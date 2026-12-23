@@ -1,0 +1,25 @@
+/* Petit jeu « ombres » (ombres.js) : la feuille de nuit et ses lettres viennent d'encre.css ; ici, la lumière derrière le papier et la lanterne du souvenir, à gauche. */
+.om-nuit, .om-nuit canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pj-ombres.pj-encre .pj-tete { max-width: calc(100% - var(--safe-l) - var(--safe-r) - var(--u) * 38); }
+.pj-ombres.pj-encre .pj-scene { left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px); top: calc(var(--safe-t) + var(--u) * 18.5); bottom: calc(var(--safe-b) * .5 + 12px); }
+.pj-ombres.pj-encre .om-jeu { pointer-events: auto; }
+.pj-ombres canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
+.pj-ombres .om-fond { pointer-events: none; }
+.om-lueur { position: absolute; pointer-events: none; opacity: .72; background: radial-gradient(62% 78% at 50% 52%, rgba(255, 246, 206, .95), rgba(255, 219, 138, .55) 46%, rgba(255, 176, 84, 0) 100%); animation: om-flamme 3.7s ease-in-out infinite; }
+.om-lueur.vive { animation: none; opacity: 1; box-shadow: 0 0 80px 26px rgba(255, 188, 96, .5); transition: opacity .5s, box-shadow .7s; }
+@keyframes om-flamme { 0%, 100% { opacity: .70; } 13% { opacity: .78; } 21% { opacity: .69; } 38% { opacity: .80; } 55% { opacity: .72; } 63% { opacity: .77; } 82% { opacity: .68; } }
+.om-lant { position: absolute; width: 84px; height: 116px; padding: 0; border: 0; background: none; color: #FFF1CF !important; font-family: var(--f-hand, 'Caveat', cursive); font-size: 19px; line-height: 1; opacity: .5; transition: opacity .3s; }
+.om-lant i { position: absolute; left: 11px; top: 6px; width: 62px; height: 78px; border-radius: 46% / 40%; box-shadow: 0 0 10px rgba(255, 176, 80, .35); transform-origin: 50% -30px; }
+.pj-ombres .om-lant i canvas { width: 100%; height: 100%; }
+.om-lant span { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; text-shadow: 0 1px 5px rgba(10, 8, 24, .8); }
+.om-lant.on { opacity: 1; }
+.om-lant.on i { box-shadow: 0 0 26px 4px rgba(255, 186, 92, .6); animation: om-balance 4.6s ease-in-out infinite; }
+.om-lant.vive { opacity: 1; } .om-lant.vive i { box-shadow: 0 0 44px 12px rgba(255, 200, 110, .8); } .om-lant.vive span { opacity: 0; }
+.om-lant:active i { filter: brightness(1.15); }
+@keyframes om-balance { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+.pj-ombres.gagne .pj-dit { font: 700 25px/1.1 var(--f-hand, 'Caveat', cursive); color: #FFE9AE; margin-top: -5px; animation: om-nom .6s cubic-bezier(.2, 1.4, .4, 1); }
+.pj-ombres.gagne .pj-tard { opacity: 0; pointer-events: none; transition: opacity .3s; }
+@keyframes om-nom { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .om-lueur, .om-lant.on i { animation: none; } }
+/* pendant le jeu, les boutons du monde s'effacent */
+#app:has(.pj-ombres:not(.out)) #controls, #app:has(.pj-ombres:not(.out)) .ui-hud { opacity: 0; }

@@ -1,0 +1,83 @@
+/* Un monde qui surprend (version 4) : mots au pinceau, encre des courses de vent. Voir src/ui/courses.js. */
+.m4 { position: absolute; inset: 0; pointer-events: none; transition: opacity .3s ease; }
+#app.ui-modal .m4, #app.ui-letterbox .m4, #app.ui-nohud .m4, #app.ui-title .m4 { opacity: 0; }
+#app.ui-modal .m4 *, #app.ui-letterbox .m4 *, #app.ui-title .m4 * { pointer-events: none !important; }
+.m4 .bru { position: absolute; }
+.m4-mots { position: absolute; left: 50%; top: calc(var(--safe-t) + var(--u) * 17); width: 0; height: 0; }
+
+/* un mot : il s'écrit de gauche à droite, puis se retire dans un coin de l'œil pendant que son sceau sèche */
+.m4-mot { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: calc(var(--u) * 1.6); white-space: nowrap;
+  padding: calc(var(--u) * 1.1) calc(var(--u) * 5) calc(var(--u) * 1.3) calc(var(--u) * 6);
+  transform: translate(-50%, 0) rotate(var(--r, -1deg)); transform-origin: 50% 50%; clip-path: inset(-40% 100% -40% -5%); opacity: 1;
+  animation: m4-ecrit .34s cubic-bezier(.3, .7, .3, 1) forwards; transition: transform .5s var(--ease-out), opacity .35s ease; }
+@keyframes m4-ecrit { to { clip-path: inset(-40% -12% -40% -5%); } }
+.m4-mot .bru { inset: calc(var(--u) * -1.2) calc(var(--u) * -1); background-color: var(--sumi); opacity: .8; }
+.m4-mot .kj { position: relative; font-size: calc(var(--u) * 6); line-height: 1; color: #F3C9A8; opacity: .9; }
+.m4-mot b { position: relative; font-family: var(--f-hand); font-weight: 700; font-size: calc(var(--u) * 8); line-height: 1; color: var(--cream); }
+.m4-mot.feu .bru { background-color: var(--verm2); opacity: .88; }
+.m4-sceau { --k: 1; position: relative; font-style: normal; font-family: var(--f-title); font-weight: 600; font-size: calc(var(--u) * 6); line-height: 1; color: #FFF3DC;
+  padding: calc(var(--u) * .9) calc(var(--u) * 1.3) calc(var(--u) * 1.1); margin-left: calc(var(--u) * .6); border-radius: calc(var(--u) * 1) calc(var(--u) * .7) calc(var(--u) * 1.2) calc(var(--u) * .8);
+  background: linear-gradient(to top, var(--verm) calc(var(--k) * 100%), rgba(110, 52, 48, .75) calc(var(--k) * 100%)); box-shadow: inset 0 0 0 calc(var(--u) * .28) rgba(255, 243, 220, .7);
+  animation: m4-tampon .32s .12s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+.m4-mot.feu .m4-sceau { box-shadow: inset 0 0 0 calc(var(--u) * .28) rgba(255, 243, 220, .85), 0 0 calc(var(--u) * 2.5) rgba(255, 190, 90, .8); }
+@keyframes m4-tampon { from { transform: scale(2.3) rotate(-14deg); opacity: 0; } }
+.m4-mot.petit { transform: translate(-50%, calc(var(--u) * -1)) scale(.72) rotate(0deg); opacity: .82; }
+.m4-mot.part { opacity: 0; transform: translate(-50%, calc(var(--u) * -4)) scale(.8); transition-duration: .4s, .35s; }
+
+/* posée : un cercle d'encre d'un seul geste, le compte au milieu */
+.m4-pose { position: absolute; left: 0; top: calc(var(--u) * -3); width: calc(var(--u) * 60); margin-left: calc(var(--u) * -30); display: flex; flex-direction: column; align-items: center; transition: opacity .5s ease, transform .5s var(--ease); text-align: center; }
+.m4-pose .bru.enso { left: calc(50% - var(--u) * 10.5); top: calc(var(--u) * -2.6); width: calc(var(--u) * 21); height: calc(var(--u) * 21); background-color: var(--sumi); opacity: .86; }
+.m4-pose.la .bru.enso { animation: bru-draw .5s ease-out forwards; }
+.m4-pose b { position: relative; font-family: var(--f-title); font-style: italic; font-weight: 600; font-size: calc(var(--u) * 11); line-height: calc(var(--u) * 15.8); color: var(--cream); text-shadow: 0 0 calc(var(--u) * 1.4) rgba(30, 20, 46, .9), 0 0 calc(var(--u) * .5) rgba(30, 20, 46, .8); animation: m4-tampon .35s .1s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.m4-pose span { margin-top: calc(var(--u) * 3.2); font-family: var(--f-hand); font-weight: 700; font-size: calc(var(--u) * 5.6); line-height: 1; color: var(--cream); text-shadow: 0 0 calc(var(--u) * 1.2) rgba(30, 20, 46, .9), 0 calc(var(--u) * .2) calc(var(--u) * .5) rgba(30, 20, 46, .7); }
+.m4-pose.record span { color: #FFE3A0; } .m4-pose.record .bru.enso { background-color: var(--verm2); }
+.m4-pose.rude b { color: #E8D9C0; }
+.m4-pose.part { opacity: 0; transform: translateY(calc(var(--u) * -4)); }
+.m4 u { display: flex; gap: calc(var(--u) * .9); margin-top: calc(var(--u) * 1.6); text-decoration: none; justify-content: center; }
+.m4 u i { width: calc(var(--u) * 3.4); height: calc(var(--u) * 4.4); clip-path: polygon(50% 0, 92% 34%, 74% 100%, 22% 92%, 6% 38%); background: linear-gradient(150deg, #F4FFFF 8%, #9FDCE0 45%, #4E9DB4 80%); animation: m4-tampon .35s calc(.35s + var(--i) * .12s) cubic-bezier(.2, 1.5, .4, 1) backwards; }
+
+/* course */
+.m4-course { position: absolute; left: 50%; top: calc(var(--safe-t) + var(--u) * 2.6); transform: translate(-50%, calc(var(--u) * -14)); transition: transform .5s var(--ease-out); display: flex; flex-direction: column; align-items: center; }
+.m4-course.la { transform: translate(-50%, 0); }
+.m4-tete { position: relative; display: flex; align-items: center; gap: calc(var(--u) * 2.4); padding: calc(var(--u) * 1) calc(var(--u) * 4); background: radial-gradient(ellipse 52% 60% at 50% 50%, rgba(36, 27, 44, .66), rgba(36, 27, 44, .4) 62%, rgba(36, 27, 44, 0)); }
+.m4-tete b { font-family: var(--f-title); font-style: italic; font-weight: 600; font-size: calc(var(--u) * 8.4); line-height: 1; color: var(--cream); min-width: calc(var(--u) * 21); text-align: center; font-variant-numeric: tabular-nums; }
+.m4-but { display: flex; align-items: center; gap: calc(var(--u) * .8); min-width: calc(var(--u) * 17); justify-content: flex-end; }
+.m4-but svg { width: calc(var(--u) * 6); height: calc(var(--u) * 6); animation: m4-tourne 3s linear infinite; }
+@keyframes m4-tourne { to { transform: rotate(360deg); } }
+.m4-but s, .m4-portes { text-decoration: none; font-style: normal; font-family: var(--f-text); font-weight: 500; font-size: calc(var(--u) * 4.2); color: rgba(255, 247, 230, .86); font-variant-numeric: tabular-nums; }
+.m4-portes { min-width: calc(var(--u) * 17); }
+.m4-ecart { font-style: normal; font-family: var(--f-hand); font-weight: 700; font-size: calc(var(--u) * 6.4); line-height: 1.1; opacity: 0; text-shadow: 0 0 calc(var(--u) * 1) rgba(30, 20, 46, .85); }
+.m4-ecart.la { animation: m4-ecart 1.7s ease forwards; } .m4-ecart.bien { color: #BFE8B0; } .m4-ecart.mal { color: #FFB49C; }
+@keyframes m4-ecart { 0% { opacity: 0; transform: scale(1.5); } 12%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(calc(var(--u) * -1.5)); } }
+.m4-re { position: absolute; right: calc(var(--safe-r) + var(--u) * 33); top: calc(var(--safe-t) + var(--u) * 2.5); width: calc(var(--u) * 12); height: calc(var(--u) * 12); border: 0; border-radius: 50%; padding: calc(var(--u) * 2.9);
+  background: radial-gradient(circle at 40% 34%, rgba(255, 252, 244, .78), rgba(246, 238, 220, .56) 60%, rgba(226, 210, 178, .5)); color: var(--sumi) !important; opacity: 0; transform: translateY(calc(var(--u) * -6)); transition: opacity .3s, transform .4s var(--ease-out); }
+.m4-re.la { opacity: 1; transform: none; pointer-events: auto; } .m4-re:active { transform: scale(.92); }
+.m4-qu { right: calc(var(--safe-r) + var(--u) * 19); padding: calc(var(--u) * 3.5); }
+.m4-compte { position: absolute; left: 50%; top: 24%; transform: translate(-50%, -50%); padding: calc(var(--u) * 2) calc(var(--u) * 9); animation: m4-compte .9s ease forwards; }
+.m4-compte .bru { inset: calc(var(--u) * -2) 0; background-color: var(--sumi); opacity: .72; }
+.m4-compte b { position: relative; font-family: var(--f-hand); font-weight: 700; font-size: calc(var(--u) * 15); line-height: 1; color: var(--cream); }
+@keyframes m4-compte { 0% { opacity: 0; scale: 1.5; } 16%, 62% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: .92; } }
+
+/* fin de course : un carton de papier, le jeu continue derrière */
+.m4-res { position: absolute; left: 50%; top: calc(var(--safe-t) + var(--u) * 6); transform: translate(-50%, calc(var(--u) * -60)); transition: transform .6s var(--ease-out), opacity .4s; opacity: 0; display: flex; align-items: center; gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 3) calc(var(--u) * 5) calc(var(--u) * 3.4); background: rgba(246, 237, 214, .97) var(--washi); border-radius: calc(var(--u) * .8); box-shadow: 0 0 0 calc(var(--u) * .16) rgba(43, 37, 48, .12), 0 calc(var(--u) * 1) calc(var(--u) * 3.4) rgba(var(--shade), .34); }
+.m4-res.la { transform: translate(-50%, 0); opacity: 1; }
+.m4-med svg { width: calc(var(--u) * 21); height: calc(var(--u) * 21); animation: m4-med 1.5s cubic-bezier(.12, .7, .2, 1) backwards; filter: drop-shadow(0 calc(var(--u) * .5) calc(var(--u) * .8) rgba(var(--shade), .3)); }
+@keyframes m4-med { from { transform: rotate(-900deg) scale(.2); } }
+.m4-lignes { display: flex; flex-direction: column; min-width: calc(var(--u) * 38); }
+.m4-lignes small { font-family: var(--f-title); font-style: italic; font-weight: 600; font-size: calc(var(--u) * 5); color: var(--indigo); line-height: 1.1; }
+.m4-lignes b { font-family: var(--f-title); font-style: italic; font-weight: 600; font-size: calc(var(--u) * 12); line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+.m4-lignes span { font-size: calc(var(--u) * 3.9); color: var(--ink2); line-height: 1.25; } .m4-proch { display: flex; align-items: center; gap: calc(var(--u) * 1); } .m4-proch svg { width: calc(var(--u) * 4.6); height: calc(var(--u) * 4.6); }
+.m4-lignes u { justify-content: flex-start; }
+.m4-btns { display: flex; flex-direction: column; gap: calc(var(--u) * 2); }
+.m4-btn { pointer-events: auto; border: 0; min-width: calc(var(--u) * 27); padding: calc(var(--u) * 2.4) calc(var(--u) * 4); font-family: var(--f-text) !important; font-weight: 500 !important; font-size: calc(var(--u) * 4.4) !important; color: var(--cream) !important; background: var(--indigo); border-radius: calc(var(--u) * 1); box-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 1) rgba(var(--shade), .3); }
+.m4-btn.pale { background: rgba(43, 37, 48, .08); color: var(--ink) !important; box-shadow: none; } .m4-btn:active { transform: scale(.95); }
+
+/* un événement s'annonce : une ligne basse, comme une pensée */
+.m4-annonce { position: absolute; left: 50%; top: calc(var(--safe-t) + var(--u) * 24); transform: translate(-50%, calc(var(--u) * 2)); opacity: 0; transition: opacity 1s ease, transform 1.2s var(--ease-out); text-align: center; white-space: nowrap; }
+.m4-annonce.la { opacity: 1; transform: translate(-50%, 0); }
+.m4-annonce b, .m4-annonce span { display: block; text-shadow: 0 0 calc(var(--u) * 1.4) rgba(30, 20, 46, .9), 0 0 calc(var(--u) * .5) rgba(30, 20, 46, .6); }
+.m4-annonce b { font-family: var(--f-hand); font-weight: 700; font-size: calc(var(--u) * 6.6); line-height: 1.1; color: var(--cream); }
+.m4-annonce span { font-family: var(--f-text); font-style: italic; font-size: calc(var(--u) * 4); color: rgba(255, 247, 230, .9); }
+.m4-voile { position: absolute; inset: 0; background: #F4EAD0; animation: m4-voile .5s ease-out forwards; }
+@keyframes m4-voile { from { opacity: 1; } to { opacity: 0; } }

@@ -20,7 +20,8 @@
   #app { position: absolute; left: 0; top: 0; transform-origin: top left; overflow: hidden; background: #dceef7; touch-action: none; }
   #gl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
   #controls, #ui { position: absolute; inset: 0; pointer-events: none; }
-  #controls > *, #ui > * { pointer-events: auto; }
+  /* les calques de #ui et les dessins posés sur les boutons laissent passer les doigts ; ce qui se touche le dit soi-même (sinon un calque plein écran prend les appuis des boutons) */
+  #controls > button { pointer-events: auto; }
   #stick { pointer-events: none; }
   #boot { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u, 4px) * 3);
     background: #f6eedc; color: #4a3b2a; font-family: Georgia, 'Times New Roman', serif; transition: opacity 0.9s ease; z-index: 50; }

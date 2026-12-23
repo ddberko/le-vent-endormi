@@ -337,6 +337,11 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
 }
 .hud-compass.on { opacity: 1; }
 .hud-compass.on.near { opacity: .25; }
+.hud-ici { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform; }
+.hud-ici svg { position: absolute; width: calc(var(--u) * 3.6); height: calc(var(--u) * 4.5); left: calc(var(--u) * -1.8); top: calc(var(--u) * -4.5); overflow: visible;
+  filter: drop-shadow(0 calc(var(--u) * .2) calc(var(--u) * .45) rgba(var(--shade), .5)); }
+.hud-ici path { fill: var(--verm); stroke: #FFF6E2; stroke-width: 2.4; stroke-linejoin: round; }
+#app.ui-letterbox .hud-ici { visibility: hidden; }
 .hcp-arrow {
   width: calc(var(--u) * 5.4); height: calc(var(--u) * 5.4); color: var(--verm);
   filter: drop-shadow(0 0 calc(var(--u) * .4) rgba(255, 246, 226, .9)) drop-shadow(0 calc(var(--u) * .25) calc(var(--u) * .5) rgba(var(--shade), .45));
@@ -377,13 +382,18 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
 
 /* ---------------------------------------------------------------- aide de jeu, bulle */
 .hud-hint {
-  position: absolute; left: 50%; top: calc(var(--safe-t) + var(--u) * 31);
+  position: absolute; left: 50%; top: calc(var(--safe-t) + var(--u) * 28);
   max-width: min(calc(var(--u) * 110), calc(var(--gw) - var(--safe-l) - var(--safe-r) - var(--u) * 60));
   display: flex; align-items: center; gap: calc(var(--u) * 1.6);
   padding: calc(var(--u) * .8) calc(var(--u) * 4.4) calc(var(--u) * 1) calc(var(--u) * 3);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(30, 22, 46, .46), rgba(30, 22, 46, .26) 60%, rgba(30, 22, 46, 0) 100%);
   opacity: 0; transform: translate(-50%, calc(var(--u) * -1.6));
   transition: opacity 1s var(--ease), transform 1s var(--ease-out);
+}
+/* une touche d'encre floue derrière le conseil (pas de cadre) : il se lit sur un pré clair comme sur le ciel */
+.hud-hint::before {
+  content: ''; position: absolute; z-index: -1; inset: calc(var(--u) * -1.4) calc(var(--u) * -3); transform: rotate(-.7deg);
+  background: linear-gradient(90deg, rgba(30, 22, 46, 0), rgba(30, 22, 46, .66) 13%, rgba(30, 22, 46, .74) 48%, rgba(30, 22, 46, .62) 86%, rgba(30, 22, 46, 0));
+  border-radius: 46% 54% 50% 50% / 60% 48% 52% 40%; filter: blur(calc(var(--u) * 1.7));
 }
 .hud-hint.show { opacity: 1; transform: translate(-50%, 0); }
 .hud-hint .hh-ico { flex: none; width: calc(var(--u) * 4.8); height: calc(var(--u) * 4.8); color: var(--ochre2); filter: drop-shadow(0 0 calc(var(--u) * .5) rgba(30, 20, 46, .6)); }
@@ -620,6 +630,8 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
   max-width: calc(var(--gw) - var(--safe-l) - var(--safe-r) - var(--u) * 30);
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
+/* en jeu (sans bandes noires), il se tient en haut : une bulle de Fuwa sur quatre lignes tient dessous sans le toucher */
+#app:not(.ui-letterbox) .banner { top: calc(var(--safe-t) + var(--u) * 5); }
 .bn-row { display: flex; align-items: center; gap: calc(var(--u) * 4.4); }
 .bn-txt { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0 calc(var(--u) * 5); }
 .banner.has-kanji .bn-txt { align-items: flex-start; text-align: left; padding-left: calc(var(--u) * 1); }
@@ -1158,8 +1170,12 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
 .settings .mn-card { width: min(calc(var(--u) * 168), calc(var(--gw) - var(--safe-l) - var(--safe-r) - var(--u) * 16)); padding: calc(var(--u) * 5.4) calc(var(--u) * 8) calc(var(--u) * 5); }
 .settings .mn-title { margin-bottom: calc(var(--u) * 2.6); font-size: calc(var(--u) * 6.4); }
 .st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--u) * 8); }
-.st-row { display: flex; flex-direction: column; gap: calc(var(--u) * .4); margin-bottom: calc(var(--u) * 2.4); }
-.st-row label { font-size: calc(var(--u) * 3.7); color: var(--ink2); }
+.st-row { display: flex; align-items: center; gap: calc(var(--u) * 2.4); margin-bottom: calc(var(--u) * 1.7); }   /* nom à gauche, choix à droite : dix réglages tiennent dans 390 px */
+.st-row label { flex: 0 0 calc(var(--u) * 20); font-size: calc(var(--u) * 3.7); line-height: 1.15; color: var(--ink2); }
+.st-col:last-child .st-row label { flex-basis: calc(var(--u) * 17); }
+.st-row > :last-child { flex: 1; min-width: 0; margin-top: 0; }
+.st-row .seg button { padding: 0 calc(var(--u) * 1.1); }
+.st-note { margin: calc(var(--u) * -1) 0 calc(var(--u) * 1.6) calc(var(--u) * 19.4); min-height: 2.3em; font-size: calc(var(--u) * 2.9); line-height: 1.15; color: var(--ink2); }   /* ce que fait la définition choisie */
 .slider { position: relative; height: calc(var(--u) * 9.5); touch-action: none; cursor: pointer; }
 .sl-track {
   position: absolute; left: calc(var(--u) * 2.6); right: calc(var(--u) * 2.6); top: 50%; height: calc(var(--u) * 1.6); margin-top: calc(var(--u) * -.8);
@@ -1408,10 +1424,19 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
   font-family: var(--f-hand); font-weight: 700; font-size: calc(var(--u) * 3.4); line-height: 1; color: var(--ink); white-space: nowrap;
   text-shadow: 0 0 calc(var(--u) * .5) var(--paper), 0 0 calc(var(--u) * .9) var(--paper), 0 0 calc(var(--u) * 1.4) var(--paper);
 }
+.jm-nom {
+  position: absolute; transform: translate(-50%, -50%) scale(var(--iz, 1)); pointer-events: none; white-space: nowrap; transition: opacity .18s, translate .18s;
+  font-family: var(--f-hand); font-weight: 700; font-size: max(11.5px, calc(var(--u) * 3.3)); line-height: 1; color: var(--ink);
+  text-shadow: 0 0 calc(var(--u) * .4) var(--paper), 0 0 calc(var(--u) * .8) var(--paper), 0 0 calc(var(--u) * 1.3) var(--paper);
+}
+.jm-nom.grand { font-size: max(13px, calc(var(--u) * 3.9)); }
+.jm-nom.off { opacity: 0; }
 .jm-player .jm-arrow { width: calc(var(--u) * 5.4); height: calc(var(--u) * 5.4); color: var(--terra); display: block; filter: drop-shadow(0 0 calc(var(--u) * .5) #fff); }
 .jm-player .jm-arrow svg { width: 100%; height: 100%; display: block; stroke: #fff; stroke-width: 2.4; }
 .jm-player .jm-lab { color: var(--terra); position: absolute; bottom: 100%; margin-bottom: calc(var(--u) * .4); }
 .jm-player { z-index: 2; }
+.jm-player.bas .jm-lab { bottom: auto; top: 100%; margin: calc(var(--u) * .4) 0 0; }
+.jm-player.muet .jm-lab { display: none; }
 .jm-i-quest .jm-dot { color: #B8741A; width: calc(var(--u) * 5.6); height: calc(var(--u) * 5.6); }
 .jm-i-echo .jm-dot { color: #3E8FB8; }
 .jm-tools { display: flex; flex-direction: column; gap: calc(var(--u) * 1.8); }
@@ -1767,3 +1792,20 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
   text-shadow: 0 0 calc(var(--u) * 2) rgba(20, 16, 32, .7); }
 .rt-text { margin-top: calc(var(--gh) * .02); font-family: var(--f-hand); font-size: calc(var(--gh) * .062); line-height: 1.15; color: #FFE9C0;
   text-shadow: 0 0 calc(var(--u) * 1.6) rgba(20, 16, 32, .75); }
+
+/* ------------------------------------------------------------------ petits jeux (src/ui/jeux) : décor commun */
+.pj { position: absolute; inset: 0; pointer-events: auto; touch-action: none; opacity: 0; transition: opacity .35s ease; }
+.pj.in { opacity: 1; }
+.pj.out { opacity: 0; pointer-events: none; }
+.pj-voile { position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 55%, rgba(24,28,52,.38), rgba(16,18,38,.74)); }
+.pj-tete { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 0; right: 0; text-align: center; color: #FFF6E2; pointer-events: none; }
+.pj-titre { font: 600 19px/1.2 'Caveat', cursive; opacity: .95; }
+.pj-dit { font-size: 15px; line-height: 1.3; min-height: 1.3em; text-shadow: 0 1px 6px rgba(10,12,30,.6); }
+.pj-scene { position: absolute; left: calc(env(safe-area-inset-left, 0px) + 12px); right: calc(env(safe-area-inset-right, 0px) + 12px); top: calc(env(safe-area-inset-top, 0px) + 62px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+.pj-tard { position: absolute; right: calc(env(safe-area-inset-right, 0px) + 14px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+
+/* ==================================================================== CHANT DE MÉMOIRE (song.js, niveau 2 et 3) */
+.sn.muette .np { fill: rgba(43, 37, 48, .42); stroke: rgba(43, 37, 48, .25); stroke-width: 1; }
+.song.sc-in .sn.muette .np { fill: rgba(226, 232, 252, .6); stroke: rgba(226, 232, 252, .3); }
+.sg-notes, .sg-lines { transition: opacity .9s var(--ease); }
+.song.presse .sg-notes, .song.presse .sg-lines { opacity: .28; }

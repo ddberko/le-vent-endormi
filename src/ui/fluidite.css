@@ -1,5 +1,7 @@
 /* Test de fluidité : voile entre deux vues, bandeau, tableau (lisible sur une capture de téléphone). */
-.fl-start { width: 100%; font-size: calc(var(--u) * 3.8); min-height: max(40px, calc(var(--u) * 10)); }
+.fl-two { display: flex; gap: calc(var(--u) * 1.6); }
+.fl-two .mbtn { flex: 1 1 0; justify-content: center; text-align: center; width: auto; min-width: 0; font-size: calc(var(--u) * 3.4); line-height: 1.12; min-height: max(44px, calc(var(--u) * 10)); padding-inline: calc(var(--u) * 1.6); }
+.fl-spot.on { background: linear-gradient(180deg, #3A5788, var(--indigo)); color: #FBF3E2 !important; }
 .fl-run { position: absolute; inset: 0; z-index: 40; pointer-events: auto; touch-action: none; opacity: 0; transition: opacity .3s; }
 .fl-run.in { opacity: 1; }
 .fl-veil { position: absolute; inset: 0; background: #F4EAD0; display: grid; place-items: center; transition: opacity .24s, visibility 0s; }
@@ -22,13 +24,14 @@
 .fl-head span { font-size: calc(var(--u) * 3.1); line-height: 1.2; color: var(--ink2); }
 .fl-head em { color: var(--verm); font-style: normal; font-weight: 700; }
 .fl-tab { width: 100%; border-collapse: collapse; font-size: calc(var(--u) * 3.7); font-variant-numeric: tabular-nums lining-nums; }
-.fl-tab th, .fl-tab td { padding: calc(var(--u) * .62) calc(var(--u) * 1); text-align: right; line-height: 1.16; white-space: nowrap; font-weight: 400; }
+.fl-tab th, .fl-tab td { padding: calc(var(--u) * .62) calc(var(--u) * .8); text-align: right; line-height: 1.16; white-space: nowrap; font-weight: 400; }
 .fl-tab th:first-child { text-align: left; font-weight: 700; }
 .fl-tab thead th { color: var(--ink2); font-size: calc(var(--u) * 3.1); font-weight: 400; border-bottom: calc(var(--u) * .25) solid rgba(43, 37, 48, .4); }
 .fl-tab tbody tr + tr th, .fl-tab tbody tr + tr td { border-top: calc(var(--u) * .12) solid rgba(43, 37, 48, .16); }
 .fl-tab .fl-all th, .fl-tab .fl-all td { border-top: calc(var(--u) * .25) solid rgba(43, 37, 48, .4) !important; font-weight: 700; }
 .fl-tab td:nth-child(2) { font-weight: 700; }
 .fl-tab .ok { color: #2F6B3C; } .fl-tab .mid { color: #9A6512; } .fl-tab .bad { color: #B4301A; }
+.fl-tab .fl-lim { font-weight: 700; color: #9A6512; } .fl-tab .fl-lim.ok { font-weight: 400; color: #2F6B3C; }
 .fl-foot { display: flex; align-items: center; gap: calc(var(--u) * 2.4); margin-top: calc(var(--u) * 1.4); }
-.fl-foot p { flex: 1; margin: 0; font-size: calc(var(--u) * 3.3); line-height: 1.2; color: var(--ink2); }
+.fl-foot p { flex: 1; margin: 0; font-size: calc(var(--u) * 3); line-height: 1.2; color: var(--ink2); }
 .fl-foot .mbtn { min-height: max(36px, calc(var(--u) * 9)); font-size: calc(var(--u) * 3.8); }
