@@ -1737,6 +1737,8 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
 @keyframes txt-swap { from { opacity: 0; transform: translateY(calc(var(--u) * .8)); } to { opacity: 1; transform: none; } }
 .hud-bubble.narr .hb-text { font-style: italic; color: var(--ink2); border-radius: calc(var(--u) * 3.2); text-align: center; }
 .hb-text, .hud-hint .hh-text, .toast .t-text, .hud-obj .ho-text, .dlg.cine.narr .dlg-text { text-wrap: pretty; }
+/* un nom de bateau en italique ressort droit quand la phrase entière est déjà penchée */
+.hud-obj .ho-text em, .hud-hint .hh-text em, .hud-bubble.narr .hb-text em { font-style: normal; }
 .hud-bubble .hb-por { margin-bottom: calc(var(--u) * .4); }
 
 /* L'aide désigne la commande dont elle parle : un anneau d'encre dorée qui respire autour. */

@@ -75,7 +75,7 @@
 .rg-livre[data-n="3"] .rg-couv { background: url('../../assets/tex/livre3.webp') 50% 30% / cover, linear-gradient(160deg, #4E9DB4, #1F5D78 72%); }
 .rg-sceau { position: absolute; right: calc(var(--u) * -2); bottom: calc(var(--u) * -1.4); width: calc(var(--u) * 7.4); height: calc(var(--u) * 7.4); transform: rotate(-6deg); }
 .rg-livre.vente .rg-couv { filter: saturate(.72) brightness(1.06); }
-.rg-livre b { font-family: var(--f-title); font-style: italic; font-weight: 600; font-size: calc(var(--u) * 5); line-height: 1.05; white-space: nowrap; }
+.rg-livre b { font-family: var(--f-title); font-style: italic; font-weight: 600; font-size: calc(var(--u) * 4.5); line-height: 1.05; white-space: nowrap; }
 .rg-livre small { font-size: calc(var(--u) * 3.5); line-height: 1.2; color: var(--ink2); }
 .rg-etat { display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--u) * .8); margin-top: calc(var(--u) * .8); padding: 0 calc(var(--u) * 2.6); min-height: calc(var(--u) * 6.4); border-radius: 99px; font-size: calc(var(--u) * 4); font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; }
 .rg-livre.moi .rg-etat { color: #2F6B3C; padding: 0; }

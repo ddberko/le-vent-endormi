@@ -40,6 +40,15 @@
   <div id="ui"></div>
   <div id="boot"><div id="boot-title">Le Vent Endormi</div><div id="boot-bar"><i></i></div><div id="boot-label">…</div></div>
 </div>
+<script>
+  // le titre d'attente, tout de suite dans la langue du joueur (même règle que src/core/langue.js)
+  (function () {
+    var l = new URLSearchParams(location.search).get('lang');
+    try { l = l || localStorage.getItem('le-vent-endormi/langue'); } catch (e) { /* rien d'enregistré */ }
+    l = l || (navigator.webdriver ? 'fr' : (navigator.languages && navigator.languages[0]) || navigator.language || 'fr');
+    if (!/^fr/i.test(l)) { document.documentElement.lang = 'en'; document.title = document.getElementById('boot-title').textContent = 'The Sleeping Wind'; }
+  })();
+</script>
 <script type="module" src="game.js"></script>
 </body>
 </html>
