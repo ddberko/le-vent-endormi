@@ -1793,16 +1793,6 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
 .rt-text { margin-top: calc(var(--gh) * .02); font-family: var(--f-hand); font-size: calc(var(--gh) * .062); line-height: 1.15; color: #FFE9C0;
   text-shadow: 0 0 calc(var(--u) * 1.6) rgba(20, 16, 32, .75); }
 
-/* ------------------------------------------------------------------ petits jeux (src/ui/jeux) : décor commun */
-.pj { position: absolute; inset: 0; pointer-events: auto; touch-action: none; opacity: 0; transition: opacity .35s ease; }
-.pj.in { opacity: 1; }
-.pj.out { opacity: 0; pointer-events: none; }
-.pj-voile { position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 55%, rgba(24,28,52,.38), rgba(16,18,38,.74)); }
-.pj-tete { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 0; right: 0; text-align: center; color: #FFF6E2; pointer-events: none; }
-.pj-titre { font: 600 19px/1.2 'Caveat', cursive; opacity: .95; }
-.pj-dit { font-size: 15px; line-height: 1.3; min-height: 1.3em; text-shadow: 0 1px 6px rgba(10,12,30,.6); }
-.pj-scene { position: absolute; left: calc(env(safe-area-inset-left, 0px) + 12px); right: calc(env(safe-area-inset-right, 0px) + 12px); top: calc(env(safe-area-inset-top, 0px) + 62px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
-.pj-tard { position: absolute; right: calc(env(safe-area-inset-right, 0px) + 14px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
 
 /* ==================================================================== CHANT DE MÉMOIRE (song.js, niveau 2 et 3) */
 .sn.muette .np { fill: rgba(43, 37, 48, .42); stroke: rgba(43, 37, 48, .25); stroke-width: 1; }

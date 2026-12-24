@@ -1,3 +1,0 @@
-/* Petit jeu « conduits » (src/ui/jeux/conduits.js) : la feuille et ses lettres viennent d'encre.css ; ici, une consigne qui tient sur une ligne. */
-.pj-conduits .pj-scene { cursor: pointer; }
-.pj-conduits .pj-tete { max-width: calc(100% - var(--safe-l) - var(--safe-r) - var(--u) * 38); }

@@ -1,6 +1,0 @@
-/* Petit jeu « echeveau » (echeveau.js) : la feuille et ses lettres viennent d'encre.css ; ici, les plis qui s'effacent quand on démêle, et les vagues d'or qui s'allument. */
-.ec-motif { opacity: .05; transition: opacity .9s ease; }
-.ec-plis { transition: opacity .5s ease; }
-.pj-echeveau .pj-tete { max-width: calc(100% - var(--safe-l) - var(--safe-r) - var(--u) * 38); }
-.pj-echeveau.gagne .pj-dit { color: #B0402A; animation: ec-nom .6s cubic-bezier(.2, 1.4, .4, 1); }
-@keyframes ec-nom { from { opacity: 0; transform: translateY(8px) scale(.94); } }
