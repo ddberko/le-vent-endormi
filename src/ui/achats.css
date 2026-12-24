@@ -38,6 +38,7 @@
 .ac-merci p { margin: calc(var(--u) * 1.6) 0 0; font-family: var(--f-hand); font-size: calc(var(--u) * 7); line-height: 1.12; }
 .ac-merci p { text-wrap: balance; }
 .ac-merci p:empty { display: none; }
+.ac-essai p { font-size: calc(var(--u) * 6); }
 .ac-merci .ac-note { font-family: var(--f-text); font-size: calc(var(--u) * 4.3); line-height: 1.35; color: var(--ink2); }
 
 /* réglages, Carnet, écran-titre */
