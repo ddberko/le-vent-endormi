@@ -126,6 +126,8 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
   box-shadow: inset 0 0 0 1px rgba(43, 37, 48, .35);
 }
 #boot.hide, #boot.done, #boot.hidden, #boot[hidden] { opacity: 0; visibility: hidden; pointer-events: none; }
+/* sous le chargement, l'interface du jeu prend sa place sans fondu : rien d'elle ne traîne quand il se lève sur l'accueil */
+#app:has(> #boot:not(.done)) :is(.ui-hud, #controls, .toast) { transition: none !important; }
 #boot[hidden] { display: flex !important; }
 #boot-title {
   position: relative;
