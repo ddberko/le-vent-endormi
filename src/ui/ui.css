@@ -388,17 +388,17 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
   max-width: min(calc(var(--u) * 110), calc(var(--gw) - var(--safe-l) - var(--safe-r) - var(--u) * 60));
   display: flex; align-items: center; gap: calc(var(--u) * 1.6);
   padding: calc(var(--u) * .8) calc(var(--u) * 4.4) calc(var(--u) * 1) calc(var(--u) * 3);
-  opacity: 0; transform: translate(-50%, calc(var(--u) * -1.6));
+  opacity: 0; transform: translate(-50%, calc(var(--u) * -1.6)); will-change: opacity, transform;
   transition: opacity 1s var(--ease), transform 1s var(--ease-out);
 }
-/* une touche d'encre floue derrière le conseil (pas de cadre) : il se lit sur un pré clair comme sur le ciel */
+/* une touche d'encre derrière le conseil (pas de cadre) : il se lit sur un pré clair comme sur le ciel. Peinte en dégradés fondus,
+   sans filtre : sur iPhone, le flou débordait de son calque et son contour restait figé à l'écran une fois le conseil parti */
 .hud-hint::before {
-  content: ''; position: absolute; z-index: -1; inset: calc(var(--u) * -1.4) calc(var(--u) * -3); transform: rotate(-.7deg);
-  background: linear-gradient(90deg, rgba(30, 22, 46, 0), rgba(30, 22, 46, .66) 13%, rgba(30, 22, 46, .74) 48%, rgba(30, 22, 46, .62) 86%, rgba(30, 22, 46, 0));
-  border-radius: 46% 54% 50% 50% / 60% 48% 52% 40%; filter: blur(calc(var(--u) * 1.7));
+  content: ''; position: absolute; z-index: -1; inset: calc(var(--u) * -4) calc(var(--u) * -10);
+  background: radial-gradient(closest-side, rgba(30, 22, 46, .74), rgba(30, 22, 46, .73) 34%, rgba(30, 22, 46, .66) 50%, rgba(30, 22, 46, .5) 64%, rgba(30, 22, 46, .28) 77%, rgba(30, 22, 46, .1) 89%, rgba(30, 22, 46, 0));
 }
 .hud-hint.show { opacity: 1; transform: translate(-50%, 0); }
-.hud-hint .hh-ico { flex: none; width: calc(var(--u) * 4.8); height: calc(var(--u) * 4.8); color: var(--ochre2); filter: drop-shadow(0 0 calc(var(--u) * .5) rgba(30, 20, 46, .6)); }
+.hud-hint .hh-ico { flex: none; width: calc(var(--u) * 4.8); height: calc(var(--u) * 4.8); color: var(--ochre2); }
 .hud-hint .hh-ico svg { width: 100%; height: 100%; display: block; }
 .hud-hint .hh-text {
   font-family: var(--f-hand); font-weight: 700; font-size: calc(var(--u) * 4.9); line-height: 1.1; color: var(--cream); text-align: center;
