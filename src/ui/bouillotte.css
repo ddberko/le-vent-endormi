@@ -1,0 +1,21 @@
+/* La bouillotte (src/ui/bouillotte.js) : sous les flammes de la Veilleuse. */
+#bouillotte {
+  --k: 1; position: absolute; left: calc(var(--safe-l) + var(--u) * 4.4); top: calc(var(--safe-t) + var(--u) * 21.6); width: calc(var(--u) * 9); height: calc(var(--u) * 10.7);
+  pointer-events: none; opacity: 0; transform: translateY(calc(var(--u) * -1.4)); transition: opacity .8s var(--ease), transform .8s var(--ease);
+  filter: drop-shadow(0 0 calc(var(--u) * .5) rgba(255, 246, 226, .7)) drop-shadow(0 calc(var(--u) * .3) calc(var(--u) * .6) rgba(var(--shade), .4));
+}
+#bouillotte.on { opacity: 1; transform: none; }
+#app.ui-modal #bouillotte, #app.ui-letterbox #bouillotte, #app.ui-nohud #bouillotte, #app.ui-title #bouillotte { opacity: 0; }
+#bouillotte::before { content: ''; position: absolute; left: 50%; top: 66%; width: calc(var(--u) * 17); height: calc(var(--u) * 17); margin: calc(var(--u) * -8.5) 0 0 calc(var(--u) * -8.5); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 160, 70, .55), rgba(255, 140, 60, 0)); opacity: calc(var(--k) * .85); }
+#bouillotte svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; }
+.bt-braise { opacity: calc(var(--k) * 1.15); transition: opacity .5s; }
+.bt-coeur { opacity: calc(var(--k) * 1.6 - .5); transition: opacity .5s; transform-origin: 32px 51px; animation: bt-bat 2.6s ease-in-out infinite; }
+.bt-souffle { opacity: 0; }
+#bouillotte.pres .bt-souffle { animation: bt-vapeur 1.8s ease-out infinite; }
+#bouillotte.pale svg { animation: bt-frisson 3.4s linear infinite; }
+#bouillotte.pouf svg { animation: bt-pouf .6s cubic-bezier(.3, 1.7, .5, 1); }
+@keyframes bt-bat { 0%, 100% { transform: scale(.94); } 50% { transform: scale(1.06); } }
+@keyframes bt-vapeur { 0% { opacity: 0; transform: translateY(5px); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes bt-frisson { 0%, 82%, 100% { transform: none; } 84%, 88%, 92% { transform: rotate(-4deg); } 86%, 90%, 94% { transform: rotate(4deg); } }
+@keyframes bt-pouf { 0% { transform: scale(.8); } 60% { transform: scale(1.16); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #bouillotte svg, .bt-coeur, .bt-souffle { animation: none !important; } }

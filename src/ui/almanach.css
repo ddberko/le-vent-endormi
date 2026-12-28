@@ -1,0 +1,20 @@
+/* L'almanach (src/ui/almanach.js) : cinq cordelettes pendues à une baguette. */
+.menu.confirm.almanach .mn-card { width: min(calc(var(--u) * 172), calc(var(--gw) - var(--safe-l) - var(--safe-r) - var(--u) * 14)); padding-block: calc(var(--u) * 3.4) calc(var(--u) * 2.8); }
+.almanach .mn-title { justify-content: center; margin-bottom: calc(var(--u) * 2.6); }
+.al-baguette { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); padding-top: calc(var(--u) * 1.4); }
+.al-baguette > i { position: absolute; left: 1%; right: 1%; top: 0; height: calc(var(--u) * 2.4); border-radius: 99px; background: linear-gradient(180deg, #a47a4e, #75502f); box-shadow: inset 0 0 0 calc(var(--u) * .28) var(--sumi, #2b2530), 0 calc(var(--u) * .7) calc(var(--u) * 1) rgba(var(--shade), .22); z-index: 1; }
+.al-corde { min-width: 0; border: 0; background: none; padding: 0 0 calc(var(--u) * 3.8); cursor: pointer; display: flex; flex-direction: column; align-items: center; color: var(--ink) !important; }
+.al-corde:focus-visible { outline: none !important; }
+.al-corde svg { height: calc(var(--u) * 45); width: auto; transform-origin: 50% 0; animation: al-balance calc(4.2s + var(--i) * .5s) ease-in-out infinite; }
+.al-corde b { font-family: var(--f-title); font-style: italic; font-weight: 600; font-size: calc(var(--u) * 5); line-height: 1.2; opacity: .72; white-space: nowrap; }
+/* la cordelette choisie est tirée vers le bas, sans quitter la baguette */
+.al-corde svg, .al-corde b { transition: scale .45s cubic-bezier(.3, 1.6, .5, 1), translate .45s cubic-bezier(.3, 1.6, .5, 1); }
+.al-corde.on svg { scale: 1 1.08; }
+.al-corde.on b { translate: 0 calc(var(--u) * 3.6); }
+.al-corde.on b { opacity: 1; color: var(--verm); }
+.al-corde.on svg { filter: drop-shadow(0 0 calc(var(--u) * 1.2) rgba(255, 214, 120, .95)); }
+@keyframes al-balance { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+.al-pied { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 1); }
+.al-pied .nv-note { margin: 0; flex: 1; text-align: center; text-wrap: balance; }
+.al-pied .mbtn { flex: none; }
+@media (prefers-reduced-motion: reduce) { .al-corde svg { animation: none; } }

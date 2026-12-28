@@ -1322,6 +1322,11 @@ img.hanko { display: block; pointer-events: none; -webkit-user-drag: none; user-
   font-family: var(--f-hand); font-weight: 700; font-size: calc(var(--u) * 4.4); color: var(--verm);
 }
 .jq-log li b { font-weight: 700; }
+.jq-log li.jq-livre { display: flex; align-items: center; gap: calc(var(--u) * 1.8); padding: calc(var(--u) * 1.6) 0 0; }
+.jq-log li.jq-livre::before { content: none; counter-increment: none; }
+.jq-livre b { font-family: var(--f-title); font-style: italic; font-size: calc(var(--u) * 5.6); line-height: 1.1; }
+.jq-livre small { font-family: var(--f-hand); font-size: calc(var(--u) * 4.2); color: var(--indigo); }
+.jq-sceau { width: calc(var(--u) * 6.4); height: calc(var(--u) * 6.4); transform: rotate(-5deg); }
 .jq-log li.open { color: var(--ink2); font-style: italic; }
 
 /* Échos */
