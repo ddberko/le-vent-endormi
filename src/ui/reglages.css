@@ -43,7 +43,8 @@
 .rg-page .slider { height: max(44px, calc(var(--u) * 11)); }
 .rg-note { margin: calc(var(--u) * -1.4) 0 calc(var(--u) * 1.4) calc(var(--u) * 32); font-size: calc(var(--u) * 3.8); line-height: 1.28; color: var(--ink2); text-wrap: pretty; }
 .rg-page[data-r="son"] .rg-note { margin: calc(var(--u) * 1) 0 0; }
-.rg-page .fl-two .mbtn { font-size: calc(var(--u) * 3.9); min-height: max(44px, calc(var(--u) * 11.6)); }
+.rg-page .fl-two { gap: calc(var(--u) * 1.2) calc(var(--u) * 1.6); }
+.rg-page .fl-two .mbtn { font-size: calc(var(--u) * 3.7); min-height: max(44px, calc(var(--u) * 10)); }
 .rg-page .fl-two .mb-ico { width: calc(var(--u) * 4.4); height: calc(var(--u) * 4.4); }
 /* interrupteur : une perle de papier qui glisse dans sa rainure */
 .rg-bascule { position: relative; justify-self: start; width: calc(var(--u) * 22); height: max(44px, calc(var(--u) * 11)); padding: 0; border: 0; background: none; }

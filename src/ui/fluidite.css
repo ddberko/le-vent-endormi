@@ -1,5 +1,6 @@
 /* Test de fluidité : voile entre deux vues, bandeau, tableau (lisible sur une capture de téléphone). */
-.fl-two { display: flex; gap: calc(var(--u) * 1.6); }
+.fl-two { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 1.6); }
+.longue .fl-tab { font-size: calc(var(--u) * 3.1); } .longue .fl-tab th, .longue .fl-tab td { padding-block: calc(var(--u) * .28); }
 .fl-two .mbtn { flex: 1 1 0; justify-content: center; text-align: center; width: auto; min-width: 0; font-size: calc(var(--u) * 3.4); line-height: 1.12; min-height: max(44px, calc(var(--u) * 10)); padding-inline: calc(var(--u) * 1.6); }
 .fl-spot.on { background: linear-gradient(180deg, #3A5788, var(--indigo)); color: #FBF3E2 !important; }
 .fl-run { position: absolute; inset: 0; z-index: 40; pointer-events: auto; touch-action: none; opacity: 0; transition: opacity .3s; }
